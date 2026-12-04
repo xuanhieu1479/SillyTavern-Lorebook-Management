@@ -247,8 +247,13 @@ export default function App() {
   );
   const hasKeyMatches = allKeyMatches.length > 0;
 
-  // Live section: all entries with matching keys that are NOT already in chat
-  const liveSection = useMemo(() => allKeyMatches.filter((e) => !liveCopied.has(e.id)), [allKeyMatches, liveCopied]);
+  // Live section: all entries with matching keys that are NOT already in chat, sorted alphabetically by name
+  const liveSection = useMemo(
+    () => allKeyMatches
+      .filter((e) => !liveCopied.has(e.id))
+      .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base", numeric: true })),
+    [allKeyMatches, liveCopied],
+  );
 
   // Built from all entries so grouping doesn't shift as search/filters hide entries
   const parentOf = useMemo(() => buildParentMap(entries), [entries]);
